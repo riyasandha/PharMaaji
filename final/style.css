@@ -1,0 +1,157 @@
+/* Reset margin and padding */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;  /* Prevent horizontal scrolling */
+}
+
+/* Body styling */
+body {
+    font-family: Arial, sans-serif;
+    background: #43C6AC;
+    background: -webkit-linear-gradient(to left, #191654, #43C6AC);  /* Gradient for older webkit browsers */
+    background: linear-gradient(to left, #191654, #43C6AC);  /* Standard linear gradient */
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-size: 80px;
+    width: 100vw; /* Full viewport width */
+    height: 100vh; /* Full viewport height */
+    box-sizing: border-box; /* Include padding and border in the element's width and height */
+}
+
+/* Container styling */
+.container {
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Poster image styling */
+.poster img {
+    width: auto;
+    height: 450px;
+    display: block;
+    margin: 1px;
+    margin-bottom: 0cm;
+    transition: transform 0.3s;
+    cursor: pointer;
+    
+}
+img:hover{
+     transform: scale(1.3);
+}
+
+/* Text and WhatsApp icon container - Flexbox for side by side layout */
+.message {
+    display: flex;
+    justify-content: flex-end;  /* Align text to the right */
+    align-items: center;
+    letter-spacing: 5px;
+    margin-top: -2cm;
+    flex-direction: row;  /* Horizontal alignment */
+}
+
+.message img {
+    margin-left: 15px;  /* Space between text and image */
+    height: 200px;
+    transition: transform 0.3s;
+}
+
+/* Phone number and img */
+.phone-number {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.phone-number img {
+    transition: transform 0.3s;
+    height: 60px;
+    margin-right: 20px;
+}
+
+/* Media Queries for responsiveness */
+
+/* Large screens and desktops */
+@media (min-width: 1200px) {
+    body {
+        font-size: 70px;
+    }
+    .poster img {
+        height: 400px;
+    }
+    .message img {
+        height: 150px;
+    }
+    .phone-number img {
+        height: 50px;
+    }
+}
+
+/* Tablets and medium screens */
+@media (max-width: 1200px) and (min-width: 768px) {
+    body {
+        font-size: 60px;
+    }
+    .poster img {
+        height: 350px;
+    }
+    .message img {
+        height: 120px;
+    }
+    .phone-number img {
+        height: 40px;
+    }
+}
+
+/* Small tablets and phones */
+@media (max-width: 768px) {
+    body {
+        font-size: 45px;
+    }
+    .poster img {
+        height: 250px;
+    }
+    .message {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .message img {
+        margin-top: 10px;
+        margin-left: 0;
+        height: 100px;
+    }
+    .phone-number {
+        flex-direction: column;
+        margin-top: 10px;
+    }
+    .phone-number img {
+        height: 40px;
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+}
+
+/* Very small phones (width less than 400px) */
+@media (max-width: 400px) {
+    body {
+        font-size: 35px;
+    }
+    .poster img {
+        height: 200px;
+    }
+    .message img {
+        height: 80px;
+    }
+    .phone-number img {
+        height: 30px;
+    }
+}
